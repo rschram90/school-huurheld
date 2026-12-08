@@ -1,0 +1,42 @@
+# All names, users and passwords come from the .env file in this folder (see .env.example).
+services:
+  mariadb:
+    image: mariadb:11.8
+    environment:
+      MARIADB_ROOT_PASSWORD: ${MARIADB_ROOT_PASSWORD}
+      MARIADB_DATABASE: ${DB_NAME}
+      MARIADB_USER: ${DB_USER}
+      MARIADB_PASSWORD: ${DB_PASSWORD}
+      # Used by the init script to create the test database and its user (see docker/init).
+      DB_NAME: ${DB_NAME}
+      DB_TEST_NAME: ${DB_TEST_NAME}
+      DB_TEST_USER: ${DB_TEST_USER}
+      DB_TEST_PASSWORD: ${DB_TEST_PASSWORD}
+    ports:
+      - "3306:3306"
+    volumes:
+      - mariadb-data:/var/lib/mysql
+      # Runs once, on the first start of an empty volume.
+      - ./docker/init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 5s
+      retries: 20
+
+  app:
+    build: .
+    depends_on:
+      mariadb:
+        condition: service_healthy
+    # All other variables (passwords, JWT secret, test settings) are read from .env.
+    env_file: .env
+    # Inside Docker the database host is the service name "mariadb", not localhost.
+    # These two lines override the localhost URLs from .env, which are meant for running outside Docker.
+    environment:
+      DB_URL: jdbc:mariadb://mariadb:3306/${DB_NAME}
+      DB_TEST_URL: jdbc:mariadb://mariadb:3306/${DB_TEST_NAME}
+    ports:
+      - "8080:8080"
+
+volumes:
+  mariadb-data:

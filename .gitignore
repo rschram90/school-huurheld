@@ -1,0 +1,15 @@
+# Amper / build-output
+build/
+
+# IntelliJ
+.idea/
+*.iml
+out/
+
+# Kotlin-cache (kan door de IDE worden aangemaakt)
+.kotlin/
+
+# Lokale instellingen en geheimen
+local.properties
+.env
+*.log

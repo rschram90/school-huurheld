@@ -1,0 +1,19 @@
+ktor:
+  deployment:
+    port: 9876
+  application:
+    modules:
+      - com.vehiclerent.plugins.HttpKt.configureHttp
+      - com.vehiclerent.plugins.SerializationKt.configureSerialization
+      - com.vehiclerent.plugins.StatusPagesKt.configureStatusPages
+      - com.vehiclerent.plugins.RequestValidationKt.configureValidation
+      - com.vehiclerent.plugins.RoutingKt.configureRouting
+      - com.vehiclerent.plugins.DatabaseKt.configureDatabase
+database:
+  url: "${DB_URL}"
+  user: "${DB_USER}"
+  password: "${DB_PASSWORD}"
+jwt:
+  secret: "${JWT_SECRET}"
+  issuer: "http://0.0.0.0:9876/"
+  audience: "huurheld-app"

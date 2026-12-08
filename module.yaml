@@ -1,0 +1,32 @@
+product: jvm/app
+
+dependencies:
+  - $ktor.serialization.kotlinx.json
+  - $ktor.server.config.yaml
+  - $ktor.server.contentNegotiation
+  - $ktor.server.core
+  - $ktor.server.defaultHeaders
+  - $ktor.server.requestValidation
+  - $ktor.server.netty
+  - $ktor.server.statusPages
+  - $ktor.server.auth
+  - $ktor.server.auth.jwt
+  # JWT library used by JwtService.
+  - $libs.java.jwt
+  - $libs.logback.classic
+  - $libs.exposed.core
+  - $libs.exposed.jdbc
+  - $libs.exposed.java.time
+  - $libs.hikari
+  - $libs.mariadb.java.client
+  # Password hashing.
+  - $libs.jbcrypt
+
+test-dependencies:
+  - $ktor.server.testHost
+
+settings:
+  ktor: enabled
+  kotlin:
+    serialization: enabled
+

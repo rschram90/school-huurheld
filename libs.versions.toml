@@ -1,0 +1,23 @@
+[versions]
+kotlin = "2.4.20"
+logback = "1.6.3"
+exposed = "1.6.1"
+hikari = "7.1.0"
+mariadb-java-client = "4.0.0"
+jbcrypt = "0.4"
+java-jwt = "4.6.2"
+
+[libraries]
+logback-classic = { module = "ch.qos.logback:logback-classic", version.ref = "logback" }
+exposed-core = { module = "org.jetbrains.exposed:exposed-core", version.ref = "exposed" }
+exposed-jdbc = { module = "org.jetbrains.exposed:exposed-jdbc", version.ref = "exposed" }
+exposed-java-time = { module = "org.jetbrains.exposed:exposed-java-time", version.ref = "exposed" }
+hikari = { module = "com.zaxxer:HikariCP", version.ref = "hikari" }
+# MariaDB JDBC driver (official).
+mariadb-java-client = { module = "org.mariadb.jdbc:mariadb-java-client", version.ref = "mariadb-java-client" }
+
+# jBCrypt: bcrypt password hashing. Pure Java, no native code.
+jbcrypt = { module = "org.mindrot:jbcrypt", version.ref = "jbcrypt" }
+
+# java-jwt: creates and verifies JWT tokens.
+java-jwt = { module = "com.auth0:java-jwt", version.ref = "java-jwt" }
