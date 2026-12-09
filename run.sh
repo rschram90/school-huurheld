@@ -21,4 +21,8 @@ set -a
 . ./.env
 set +a
 
+# The server port must be set; without it the server does not start.
+: "${APP_PORT:?APP_PORT is missing in .env (for example APP_PORT=9876)}"
+echo "Server port: ${APP_PORT}"
+
 exec ./kotlin "$@"

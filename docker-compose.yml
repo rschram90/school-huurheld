@@ -36,7 +36,7 @@ services:
       DB_URL: jdbc:mariadb://mariadb:3306/${DB_NAME}
       DB_TEST_URL: jdbc:mariadb://mariadb:3306/${DB_TEST_NAME}
     ports:
-      - "8080:8080"
+      - "${APP_PORT}:${APP_PORT}"
 
 volumes:
   mariadb-data:

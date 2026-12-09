@@ -12,6 +12,7 @@ import io.ktor.server.application.Application
 import io.ktor.server.application.install
 import io.ktor.server.plugins.statuspages.StatusPages
 import io.ktor.server.plugins.BadRequestException
+import io.ktor.server.plugins.requestvalidation.RequestValidationException
 import kotlinx.serialization.SerializationException
 import io.ktor.server.response.respond
 
@@ -43,6 +44,9 @@ fun Application.configureStatusPages() {
                 HttpStatusCode.InternalServerError,
                 ApiError("INTERNAL_ERROR", "An unexpected error occurred"),
             )
+        }
+        exception<RequestValidationException> { call, cause ->
+            call.respond(HttpStatusCode.BadRequest, ApiError("VALIDATION_FAILED", cause.reasons.joinToString("; ")))
         }
         // A request body that does not match the model (unknown field, bad JSON) is the client's fault: 400, not 500.
         exception<SerializationException> { call, cause ->

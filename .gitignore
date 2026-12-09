@@ -6,10 +6,13 @@ build/
 *.iml
 out/
 
-# Kotlin-cache (kan door de IDE worden aangemaakt)
+# Kotlin-cache
 .kotlin/
 
 # Lokale instellingen en geheimen
 local.properties
 .env
 *.log
+
+# Claude Code-werkmap
+.claude/

@@ -1,0 +1,9 @@
+# Never copy secrets, build output or the local Claude folder into the image.
+.env
+build/
+storage/
+.idea/
+*.iml
+.git/
+.claude/
+.kotlin/
