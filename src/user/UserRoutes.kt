@@ -1,4 +1,3 @@
-// HTTP routes for users.
 package com.vehiclerent.user
 
 import com.vehiclerent.common.ForbiddenException

@@ -1,4 +1,3 @@
-// Business rules for users: registration, login, profile and password.
 package com.vehiclerent.user
 
 import com.vehiclerent.common.ConflictException

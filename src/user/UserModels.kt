@@ -1,5 +1,3 @@
-// API models (DTOs) for users and profiles.
-// The database row and the password hash never leave the server.
 package com.vehiclerent.user
 
 import kotlinx.serialization.Serializable

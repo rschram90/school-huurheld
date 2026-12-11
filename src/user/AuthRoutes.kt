@@ -1,4 +1,3 @@
-// Login route. Public: no token is needed to log in.
 package com.vehiclerent.user
 
 import io.ktor.server.request.receive

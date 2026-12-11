@@ -1,4 +1,3 @@
-// Storage contract for users.
 package com.vehiclerent.user
 
 import java.time.Instant

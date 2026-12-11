@@ -1,4 +1,3 @@
-// Input validation of request bodies.
 package com.vehiclerent.plugins
 
 import com.vehiclerent.user.RegisterRequest

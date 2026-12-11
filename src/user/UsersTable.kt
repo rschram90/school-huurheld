@@ -1,4 +1,3 @@
-// Database table for users.
 package com.vehiclerent.user
 
 import org.jetbrains.exposed.v1.core.dao.id.LongIdTable

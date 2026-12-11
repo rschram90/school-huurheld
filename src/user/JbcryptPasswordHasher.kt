@@ -1,4 +1,3 @@
-// jBCrypt implementation of PasswordHasher.
 package com.vehiclerent.user
 
 import org.mindrot.jbcrypt.BCrypt

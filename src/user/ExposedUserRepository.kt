@@ -1,4 +1,3 @@
-// Exposed implementation of UserRepository.
 package com.vehiclerent.user
 
 import org.jetbrains.exposed.v1.core.ResultRow

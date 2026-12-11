@@ -1,4 +1,3 @@
-// Table `rentals`.
 package com.vehiclerent.rental
 
 import com.vehiclerent.user.UsersTable

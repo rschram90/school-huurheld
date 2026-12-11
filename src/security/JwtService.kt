@@ -1,4 +1,3 @@
-// Issuing and verifying JSON Web Tokens. The token now also carries the user's role.
 package com.vehiclerent.security
 
 import com.auth0.jwt.JWT

@@ -1,4 +1,3 @@
-// src/plugins/Database.kt
 package com.vehiclerent.plugins
 
 import com.vehiclerent.rental.RentalsTable

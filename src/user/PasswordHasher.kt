@@ -1,4 +1,3 @@
-// src/user/PasswordHasher.kt
 package com.vehiclerent.user
 
 /** Hashes and verifies passwords. The interface lets us swap algorithms without touching the service. */

@@ -1,4 +1,3 @@
-// Demo data for the database.
 package com.vehiclerent.common
 
 import com.vehiclerent.user.ExposedUserRepository

@@ -9,7 +9,7 @@ out/
 # Kotlin-cache
 .kotlin/
 
-# Lokale instellingen en geheimen
+# Local settings and secrets
 local.properties
 .env
 *.log
